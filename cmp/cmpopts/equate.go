@@ -125,8 +125,7 @@ func (a timeApproximator) compare(x, y time.Time) bool {
 }
 
 // EquateApproxDuration returns a [cmp.Comparer] option that determines two
-// [time.Duration] values to be equal if they are identical or, for a positive
-// margin, strictly less than margin apart.
+// [time.Duration] values to be equal if they are within some margin of one another.
 // The margin must be non-negative.
 func EquateApproxDuration(margin time.Duration) cmp.Option {
 	if margin < 0 {
@@ -144,11 +143,7 @@ func (a durationApproximator) compare(x, y time.Duration) bool {
 	if x > y {
 		x, y = y, x
 	}
-	diff := uint64(y) - uint64(x)
-	if a.margin == 0 {
-		return diff == 0
-	}
-	return diff < uint64(a.margin)
+	return uint64(y)-uint64(x) <= uint64(a.margin)
 }
 
 // AnyError is an error that matches any non-nil error.
