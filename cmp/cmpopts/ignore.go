@@ -87,7 +87,7 @@ func newIfaceFilter(ifaces any) (tf ifaceFilter) {
 			panic("embedded field must be an interface type")
 		case fi.Type.NumMethod() == 0:
 			// This matches everything; why would you ever want this?
-			panic("IgnoreInterfaces requires a non-empty interface")
+			panic("IgnoreInterfaces: cannot ignore empty interface")
 		default:
 			tf = append(tf, fi.Type)
 		}

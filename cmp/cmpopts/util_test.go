@@ -1534,7 +1534,7 @@ func TestPanic(t *testing.T) {
 		label:     "IgnoreInterfaces",
 		fnc:       IgnoreInterfaces,
 		args:      args(struct{ EmptyInterface }{}),
-		wantPanic: "IgnoreInterfaces requires a non-empty interface",
+		wantPanic: "IgnoreInterfaces: cannot ignore empty interface",
 		reason:    "field types must not be the empty interface",
 	}, {
 		label: "IgnoreInterfaces",
