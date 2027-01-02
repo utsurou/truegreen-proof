@@ -63,6 +63,9 @@ func (tf typeFilter) filter(p cmp.Path) bool {
 // values assignable to certain interface types. These interfaces are specified
 // by passing in an anonymous struct with the interface types embedded in it.
 // For example, to ignore [sync.Locker], pass in struct{sync.Locker}{}.
+//
+// IgnoreInterfaces panics if an embedded interface has no methods.
+// Every type implements the empty interface, so ignoring it would skip every value.
 func IgnoreInterfaces(ifaces any) cmp.Option {
 	tf := newIfaceFilter(ifaces)
 	return cmp.FilterPath(tf.filter, cmp.Ignore())
@@ -84,7 +87,7 @@ func newIfaceFilter(ifaces any) (tf ifaceFilter) {
 			panic("embedded field must be an interface type")
 		case fi.Type.NumMethod() == 0:
 			// This matches everything; why would you ever want this?
-			panic("cannot ignore empty interface")
+			panic("IgnoreInterfaces: cannot ignore empty interface")
 		default:
 			tf = append(tf, fi.Type)
 		}
