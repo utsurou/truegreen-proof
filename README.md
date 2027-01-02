@@ -37,6 +37,10 @@ This is not an official Google product.
 go get -u github.com/google/go-cmp/cmp
 ```
 
+## Reviewing this fork
+
+Run `go test -count=1 -run 'TestPanic/IgnoreInterfaces' ./cmp/cmpopts` to check the panic messages for invalid interfaces.
+
 ## License
 
 BSD - See [LICENSE][license] file
